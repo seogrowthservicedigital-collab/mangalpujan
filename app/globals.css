@@ -1,0 +1,2197 @@
+/* ==========================================================================
+   Pandit Lokesh Shukl – Mangal Bhat Pujan, Ujjain
+   Pure Temple Aesthetic: Maroon (#5A1616), Saffron (#E36F14),
+   Gold (#D9A230), Ivory (#FBF4E4), Paper (#FFFDF7)
+   ========================================================================== */
+
+:root {
+  --maroon: #5A1616;
+  --maroon-deep: #3D0D0D;
+  --saffron: #E36F14;
+  --saffron-dark: #C25807;
+  --gold: #D9A230;
+  --gold-soft: rgba(217, 162, 48, 0.35);
+  --ivory: #FBF4E4;
+  --paper: #FFFDF7;
+  --ink: #2B1511;
+  --muted: #6B564E;
+  --radius-card: 4px 22px 4px 22px;
+  --radius-arch: 200px 200px 12px 12px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Hind', sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--ink);
+  background-color: var(--ivory);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-tiro {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+p {
+  max-width: 68ch;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--maroon);
+  color: var(--ivory);
+  padding: 10px 16px;
+  z-index: 3000;
+  border: 1px solid var(--gold);
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 64px 0;
+}
+
+.section-ivory {
+  background-color: var(--ivory);
+}
+
+.section-paper {
+  background-color: var(--paper);
+  border-top: 1px solid var(--gold-soft);
+  border-bottom: 1px solid var(--gold-soft);
+}
+
+@media (min-width: 860px) {
+  .section {
+    padding: 84px 0;
+  }
+}
+
+/* Section Heading & Thin Gold Divider with Small ॐ */
+.section-head {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-head h2 {
+  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+  color: var(--maroon);
+  margin-bottom: 10px;
+}
+
+.section-head p {
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 240px;
+  margin: 10px auto 12px;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--gold);
+}
+
+.gold-divider span {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  color: var(--gold);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* Pill Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 26px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.96rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-saffron {
+  background-color: var(--saffron);
+  color: #FFFFFF;
+  border-color: var(--saffron);
+}
+
+.btn-saffron:hover {
+  background-color: var(--saffron-dark);
+  border-color: var(--saffron-dark);
+}
+
+.btn-gold {
+  background-color: var(--gold);
+  color: #2B1511;
+  border-color: var(--gold);
+}
+
+.btn-gold:hover {
+  background-color: #E7B84A;
+  border-color: #E7B84A;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--maroon);
+  border-color: var(--maroon);
+}
+
+.btn-outline:hover {
+  background-color: var(--maroon);
+  color: var(--ivory);
+}
+
+.btn-maroon {
+  background-color: var(--maroon);
+  color: var(--ivory);
+  border-color: var(--gold);
+}
+
+.btn-maroon:hover {
+  background-color: var(--maroon-deep);
+}
+
+/* ==========================================================================
+   HEADER (Sticky Maroon + 3px Gold Border)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+  background-color: var(--maroon);
+  border-bottom: 3px solid var(--gold);
+  color: var(--ivory);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 74px;
+  gap: 16px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #FFFFFF;
+}
+
+.brand-om {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  color: var(--gold);
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.brand-name {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1.32rem;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.nav-desktop {
+  display: none;
+  list-style: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 6px 8px;
+  color: var(--ivory);
+  font-size: 0.96rem;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+.nav-link.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.header-call-btn {
+  display: none;
+  padding: 8px 18px;
+  font-size: 0.92rem;
+}
+
+.hamburger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  color: var(--ivory);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.mobile-dropdown {
+  background-color: var(--maroon-deep);
+  border-top: 1px solid var(--gold-soft);
+  padding: 14px 20px 20px;
+}
+
+.mobile-dropdown ul {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.mobile-dropdown .nav-link {
+  display: block;
+  padding: 10px 6px;
+  border-bottom: 1px solid rgba(217, 162, 48, 0.18);
+}
+
+.mobile-dropdown .nav-link.active {
+  color: var(--gold);
+}
+
+@media (min-width: 861px) {
+  .nav-desktop {
+    display: flex;
+  }
+
+  .header-call-btn {
+    display: inline-flex;
+  }
+
+  .hamburger-btn,
+  .mobile-dropdown {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   INNER PAGE HEADER (Maroon Gradient Band + Gold Border)
+   ========================================================================== */
+.page-header-band {
+  background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 100%);
+  color: #FFFFFF;
+  padding: 46px 0;
+  border-bottom: 3px solid var(--gold);
+}
+
+.page-header-band h1 {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  color: #FFFFFF;
+  margin-bottom: 6px;
+}
+
+.page-header-band p {
+  color: #F2E3C6;
+}
+
+/* ==========================================================================
+   HOME (a) HERO FULL-BLEED SLIDER (78vh, max 640px, 5.5s auto-fade)
+   ========================================================================== */
+.hero-slider {
+  position: relative;
+  height: 78vh;
+  min-height: 440px;
+  max-height: 640px;
+  overflow: hidden;
+  background-color: var(--maroon-deep);
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.85s ease;
+  pointer-events: none;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(61, 13, 13, 0.92) 0%,
+    rgba(90, 22, 22, 0.56) 52%,
+    rgba(43, 21, 17, 0.25) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 44px 0;
+}
+
+.hero-bottom-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.hero-text-col h1,
+.hero-text-col .hero-headline {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  font-size: clamp(2.15rem, 5vw, 3.6rem);
+  color: #FFFFFF;
+  max-width: 15ch;
+  margin-bottom: 18px;
+}
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: transparent;
+  cursor: pointer;
+}
+
+.hero-dot.active {
+  background-color: var(--gold);
+}
+
+/* ==========================================================================
+   HOME (b) INTRO + COUNTERS + DIAMOND FEATURES
+   ========================================================================== */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (min-width: 861px) {
+  .two-col {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 48px;
+  }
+}
+
+.pandit-arch {
+  max-width: 440px;
+  margin: 0 auto;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+  background-color: var(--paper);
+}
+
+.pandit-arch img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.intro-col h2 {
+  font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+  color: var(--maroon);
+  margin-bottom: 14px;
+}
+
+.counters-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 26px 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--gold-soft);
+  border-bottom: 1px solid var(--gold-soft);
+}
+
+.counter-item {
+  text-align: center;
+}
+
+.counter-value {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  color: var(--saffron);
+  line-height: 1.15;
+}
+
+.counter-label {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.diamond-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+@media (min-width: 600px) {
+  .diamond-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.diamond-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.diamond-list li::before {
+  content: '◆';
+  color: var(--saffron);
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   HOME (c) SAFFRON BAND
+   ========================================================================== */
+.saffron-band {
+  background-color: var(--saffron);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 28px 20px;
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+}
+
+.saffron-band p {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: clamp(1.3rem, 2.8vw, 1.95rem);
+  color: #FFFFFF;
+  margin: 0 auto;
+  max-width: none;
+}
+
+/* ==========================================================================
+   HOME (d) MANGAL BHAT PUJAN + 2x2 COLLAGE
+   ========================================================================== */
+.mangal-col h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  color: var(--maroon);
+  margin-bottom: 14px;
+}
+
+.mangal-col h3 {
+  font-size: 1.28rem;
+  color: var(--maroon);
+  margin: 18px 0 8px;
+}
+
+.note-box {
+  background-color: rgba(217, 162, 48, 0.14);
+  border-left: 4px solid var(--gold);
+  padding: 14px 16px;
+  margin: 18px 0;
+  color: var(--ink);
+  font-size: 0.96rem;
+}
+
+.mangal-list {
+  margin: 8px 0 14px 20px;
+  display: grid;
+  gap: 4px;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.collage-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.collage-2x2 img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-card);
+}
+
+.collage-2x2 img.extra-round {
+  border-radius: 36px 8px 36px 8px;
+}
+
+/* ==========================================================================
+   CARDS, GALLERY, VIDEOS, DARSHAN (Auto-fill Grids, Asymmetrical Cards)
+   ========================================================================== */
+.cards-grid-300 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.asym-card {
+  background-color: var(--paper);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.section-paper .asym-card {
+  background-color: var(--ivory);
+}
+
+.asym-card-img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.asym-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.asym-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.asym-card-body h3 {
+  font-size: 1.35rem;
+  color: var(--maroon);
+  margin-bottom: 4px;
+}
+
+.card-en-sub {
+  color: var(--saffron);
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.card-desc-2line {
+  color: var(--muted);
+  font-size: 0.96rem;
+  margin-bottom: 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.card-btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card-btn-row .btn {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+}
+
+.center-action {
+  text-align: center;
+  margin-top: 34px;
+}
+
+/* Gallery Square Grid + Hover Zoom + Lightbox */
+.gallery-square-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.gallery-square-btn {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  padding: 0;
+  cursor: pointer;
+}
+
+.gallery-square-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.gallery-square-btn:hover img {
+  transform: scale(1.06);
+}
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background-color: rgba(24, 9, 7, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: lbFade 0.2s ease;
+}
+
+@keyframes lbFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lightbox-frame {
+  position: relative;
+  max-width: 880px;
+  width: 100%;
+  text-align: center;
+}
+
+.lightbox-frame img {
+  max-height: 78vh;
+  margin: 0 auto;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+}
+
+.lightbox-caption {
+  color: var(--ivory);
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
+.lb-close {
+  position: absolute;
+  top: -16px;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--saffron);
+  color: #FFFFFF;
+  border: 1px solid var(--gold);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--maroon);
+  color: var(--ivory);
+  border: 1px solid var(--gold);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.lb-nav.prev { left: 8px; }
+.lb-nav.next { right: 8px; }
+
+/* Video Vertical 9:16 Grid */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.video-card {
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--paper);
+}
+
+.video-card video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  display: block;
+  background: #1B0707;
+}
+
+.video-card-title {
+  padding: 10px 12px;
+  text-align: center;
+  color: var(--maroon);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Ujjain Darshan Cards (Gradient at bottom over image) */
+.darshan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.darshan-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.darshan-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.darshan-caption-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 36px 18px 16px;
+  background: linear-gradient(to top, rgba(43, 21, 17, 0.92) 0%, rgba(43, 21, 17, 0.5) 60%, transparent 100%);
+  color: #FFFFFF;
+}
+
+.darshan-caption-overlay h3 {
+  font-size: 1.22rem;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   ABOUT & ANUSHTHAN PAGES
+   ========================================================================== */
+.features-about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.feature-box {
+  background-color: var(--ivory);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+.feature-box span {
+  color: var(--saffron);
+}
+
+.anushthan-zig {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+  scroll-margin-top: 96px;
+}
+
+@media (min-width: 861px) {
+  .anushthan-zig {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 48px;
+  }
+
+  .anushthan-zig.flipped .anushthan-zig-media {
+    order: 2;
+  }
+}
+
+.anushthan-zig-media {
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--maroon);
+}
+
+.anushthan-zig-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.om-maroon-box {
+  width: 100%;
+  height: 100%;
+  background-color: var(--maroon);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 5rem;
+}
+
+.anushthan-zig-text h2 {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  color: var(--maroon);
+  margin-bottom: 4px;
+}
+
+.anushthan-en-label {
+  color: var(--saffron);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.shlok-blockquote {
+  background-color: var(--maroon);
+  color: var(--gold);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  margin: 16px 0;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1.12rem;
+  border: 1px solid var(--gold);
+}
+
+.anushthan-bullets {
+  margin: 14px 0 22px 20px;
+  display: grid;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   CONTACT & BOOKING PAGES
+   ========================================================================== */
+.contact-info-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.contact-block {
+  background-color: var(--paper);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+}
+
+.contact-block h3 {
+  color: var(--maroon);
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.contact-block a:hover {
+  color: var(--saffron);
+  text-decoration: underline;
+}
+
+.map-embed-wrap {
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 380px;
+  background: var(--paper);
+}
+
+.map-embed-wrap iframe {
+  width: 100%;
+  height: 380px;
+  border: 0;
+  display: block;
+}
+
+.qr-center-box {
+  margin: 40px auto 0;
+  max-width: 260px;
+  text-align: center;
+  background-color: var(--paper);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+
+.qr-center-box img {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  margin: 10px auto 0;
+  background: #FFFFFF;
+  border: 1px solid var(--gold);
+  padding: 6px;
+}
+
+/* Booking Form */
+.booking-form-card {
+  background-color: var(--paper);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-card);
+  padding: 28px;
+}
+
+.booking-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .booking-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group.full {
+  grid-column: 1 / -1;
+}
+
+.field-group label {
+  font-weight: 600;
+  color: var(--maroon);
+  font-size: 0.94rem;
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #CBB28D;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  font-family: 'Hind', sans-serif;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.inline-error {
+  color: #B31B1B;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.booking-info-panel {
+  background-color: var(--paper);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+.booking-info-panel img {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid var(--gold);
+  padding: 6px;
+}
+
+/* ==========================================================================
+   FOOTER (Maroon, Gold Headings, 4 -> 2 -> 1 Columns)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--maroon);
+  color: var(--ivory);
+  border-top: 3px solid var(--gold);
+  padding: 56px 0 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  margin-bottom: 36px;
+}
+
+@media (min-width: 521px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 861px) {
+  .footer-grid {
+    grid-template-columns: 1.35fr 0.85fr 1fr 0.8fr;
+  }
+}
+
+.footer-col h3 {
+  color: var(--gold);
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+}
+
+.footer-col p,
+.footer-col li {
+  font-size: 0.93rem;
+  color: #F2E3C6;
+  margin-bottom: 8px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.footer-qr-box {
+  display: inline-block;
+  background-color: #FFFFFF;
+  border: 2px solid var(--gold);
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.footer-qr-box img {
+  width: 146px;
+  height: 146px;
+  object-fit: contain;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--gold-soft);
+  padding-top: 18px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   FLOATING BUTTONS (Right-Bottom Fixed)
+   ========================================================================== */
+.floating-buttons {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.floating-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  border: 2px solid var(--gold);
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.floating-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   HOME UPGRADES: SCROLL PROGRESS, 5-SLIDE HERO, TICKER, MARQUEE,
+   CAROUSELS, COVERFLOW SLIDER, MANTRA BANNER, DARSHAN SLIDER, QUICK BOOKING
+   ========================================================================== */
+
+/* Page Scroll Progress Bar + Back to Top */
+.scroll-progress-track {
+  position: fixed;
+  top: 74px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1210;
+  background-color: rgba(90, 22, 22, 0.2);
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  background-color: var(--gold);
+  transition: width 0.1s linear;
+}
+
+.back-to-top-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 144px;
+  z-index: 1490;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+}
+
+/* Hero Arrows & Desktop Thumbnail Dots */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: rgba(61, 13, 13, 0.72);
+  border: 1px solid var(--gold);
+  color: var(--ivory);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.hero-arrow:hover {
+  background-color: var(--saffron);
+}
+
+.hero-arrow.prev { left: 14px; }
+.hero-arrow.next { right: 14px; }
+
+.hero-controls-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.hero-thumbs-desktop {
+  display: none;
+  gap: 8px;
+}
+
+.hero-thumb-btn {
+  width: 44px;
+  height: 32px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--gold-soft);
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.hero-thumb-btn.active {
+  border: 2px solid var(--gold);
+  opacity: 1;
+}
+
+.hero-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 861px) {
+  .hero-thumbs-desktop {
+    display: flex;
+  }
+}
+
+/* Trust Counter Ribbon with Gold Diamond Separators */
+.counters-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 26px 0;
+  padding: 18px 14px;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  background-color: var(--paper);
+  border-radius: var(--radius-card);
+}
+
+.counter-ribbon-cell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 120px;
+  justify-content: center;
+}
+
+.counter-diamond-sep {
+  display: none;
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 600px) {
+  .counter-diamond-sep {
+    display: inline-block;
+  }
+}
+
+/* a) Puja Ticker */
+.puja-ticker {
+  background-color: var(--maroon);
+  color: var(--ivory);
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  overflow: hidden;
+  padding: 11px 0;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 36s linear infinite;
+}
+
+.puja-ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-group {
+  display: flex;
+  align-items: center;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.ticker-sep {
+  color: var(--gold);
+}
+
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Quick Booking Strip */
+.quick-booking-strip {
+  background-color: var(--maroon);
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  padding: 22px 0;
+}
+
+.quick-booking-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.quick-booking-form input,
+.quick-booking-form select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-family: 'Hind', sans-serif;
+  font-size: 0.96rem;
+}
+
+.quick-booking-error {
+  color: #FFD6D6;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+@media (min-width: 861px) {
+  .quick-booking-form {
+    grid-template-columns: 1fr 1fr 1.2fr auto;
+  }
+}
+
+/* Horizontal Scroll-Snap Carousels (Anushthan & Videos) */
+.snap-carousel-shell {
+  position: relative;
+}
+
+.snap-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 4px 2px 12px;
+  scrollbar-width: none;
+}
+
+.snap-track::-webkit-scrollbar {
+  display: none;
+}
+
+.snap-anushthan-card {
+  flex: 0 0 80%;
+  scroll-snap-align: start;
+}
+
+.snap-video-card {
+  flex: 0 0 72%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 600px) {
+  .snap-anushthan-card {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+
+  .snap-video-card {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+}
+
+@media (min-width: 900px) {
+  .snap-anushthan-card {
+    flex: 0 0 calc((100% - 40px) / 3);
+  }
+
+  .snap-video-card {
+    flex: 0 0 calc((100% - 60px) / 4);
+  }
+}
+
+.snap-arrow {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--maroon);
+  color: var(--ivory);
+  border: 1px solid var(--gold);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.snap-arrow.prev { left: 6px; }
+.snap-arrow.next { right: 6px; }
+
+.snap-arrow.desktop-only {
+  display: none;
+}
+
+@media (min-width: 861px) {
+  .snap-arrow.desktop-only {
+    display: grid;
+  }
+
+  .snap-arrow.prev { left: -16px; }
+  .snap-arrow.next { right: -16px; }
+}
+
+.snap-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.snap-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--maroon);
+  background: transparent;
+  cursor: pointer;
+}
+
+.snap-dot.active {
+  background-color: var(--saffron);
+  border-color: var(--saffron);
+}
+
+.darshan-dot {
+  border-color: var(--gold);
+}
+
+/* B) Mantra Parallax Banner */
+.mantra-parallax-banner {
+  position: relative;
+  padding: 76px 0;
+  background-color: var(--maroon-deep);
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  text-align: center;
+}
+
+@media (min-width: 861px) {
+  .mantra-parallax-banner {
+    background-attachment: fixed;
+  }
+}
+
+.mantra-parallax-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(61, 13, 13, 0.80);
+  z-index: 0;
+}
+
+.mantra-banner-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.mantra-fade-block {
+  max-width: 780px;
+  margin: 0 auto 24px;
+  animation: heroFade 0.6s ease;
+}
+
+@keyframes heroFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.mantra-banner-text {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+  color: var(--gold);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.mantra-banner-title {
+  color: #FFFFFF;
+  font-size: 1.35rem;
+  margin-bottom: 18px;
+}
+
+.mantra-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.mantra-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+}
+
+/* C) पूजन की झलकियाँ (Coverflow Photo Slider) */
+.coverflow-shell {
+  outline: none;
+}
+
+.coverflow-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.coverflow-side {
+  display: none;
+  flex: 0 0 22%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  padding: 0;
+  background: var(--paper);
+  opacity: 0.55;
+  filter: blur(1.5px);
+  transform: scale(0.92);
+  cursor: pointer;
+}
+
+.coverflow-center {
+  flex: 1 1 auto;
+  max-width: 660px;
+  aspect-ratio: 16 / 10;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  padding: 0;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.coverflow-side img,
+.coverflow-center img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 760px) {
+  .coverflow-side {
+    display: block;
+  }
+}
+
+.coverflow-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  justify-content: flex-start;
+  padding: 4px 0;
+}
+
+@media (min-width: 861px) {
+  .coverflow-thumbs {
+    justify-content: center;
+  }
+}
+
+.coverflow-thumb {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--gold-soft);
+  padding: 0;
+  background: transparent;
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+.coverflow-thumb.active {
+  border: 2px solid var(--saffron);
+  opacity: 1;
+}
+
+.coverflow-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* b) Two-Row Photo Marquee */
+.marquee-rows {
+  display: grid;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.marquee-row {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+.marquee-left {
+  animation: marqueeLeft 42s linear infinite;
+}
+
+.marquee-right {
+  animation: marqueeRight 42s linear infinite;
+}
+
+.marquee-row:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  gap: 14px;
+  padding-right: 14px;
+}
+
+.marquee-photo-btn {
+  flex: 0 0 auto;
+  width: 190px;
+  aspect-ratio: 4 / 3;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  padding: 0;
+  background: var(--ivory);
+  cursor: pointer;
+}
+
+.marquee-photo-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes marqueeLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* D) Ujjain Darshan Slider Section */
+.darshan-slider-section {
+  position: relative;
+  background-color: var(--maroon-deep);
+  background-image: url('https://mangalpujan.com/img/p1.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.darshan-slider-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(61, 13, 13, 0.80);
+  z-index: 0;
+}
+
+.darshan-slider-section .section-head h2 {
+  color: var(--gold);
+}
+
+.darshan-slider-section .section-head p {
+  color: #F2E3C6;
+}
+
+.darshan-arch-slide {
+  flex: 0 0 80%;
+  scroll-snap-align: start;
+  background-color: var(--ivory);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+}
+
+@media (min-width: 600px) {
+  .darshan-arch-slide {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+}
+
+@media (min-width: 900px) {
+  .darshan-arch-slide {
+    flex: 0 0 calc((100% - 40px) / 3);
+  }
+}
+
+.darshan-arch-top {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.darshan-arch-top img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.darshan-arch-caption {
+  padding: 16px;
+  text-align: center;
+  border-top: 1px solid var(--gold);
+}
+
+.darshan-arch-caption h3 {
+  color: var(--maroon);
+  font-size: 1.25rem;
+}
+
+/* Mini Contact Row */
+.mini-contact-row {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+@media (min-width: 861px) {
+  .mini-contact-row {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Reduced Motion: Pause Autoplay & Marquees */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .marquee-left,
+  .marquee-right {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   MANGAL BHAT PUJAN REDESIGN (Dark Maroon #4A1010 + 12% mangal.jpg +
+   Header 22ch Balance + Content Cards + Staggered Arch Mosaic)
+   ========================================================================== */
+.mangal-redesign-section {
+  position: relative;
+  background-color: #4A1010;
+  color: var(--ivory);
+  padding: 56px 0;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  overflow-x: clip;
+}
+
+.mangal-redesign-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('https://mangalpujan.com/img/mangal.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+@media (min-width: 1025px) {
+  .mangal-redesign-section::before {
+    background-attachment: fixed;
+  }
+}
+
+@media (min-width: 861px) {
+  .mangal-redesign-section {
+    padding: 96px 0;
+  }
+}
+
+.mangal-redesign-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* 1. Centered Header Block */
+.mangal-header-block {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.mangal-header-block h2 {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  color: var(--gold);
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  max-width: 22ch;
+  margin: 0 auto 12px;
+  text-wrap: balance;
+  line-height: 1.24;
+}
+
+/* 2. Two-Column Grid */
+.mangal-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+@media (min-width: 861px) {
+  .mangal-grid-2col {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+  }
+}
+
+/* Left Content Stack */
+.mangal-content-stack {
+  display: grid;
+  gap: 20px;
+}
+
+.mangal-dark-card {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--gold);
+  border-radius: 4px 22px 4px 22px;
+  padding: 22px 24px;
+}
+
+.mangal-dark-card h3 {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  color: var(--gold);
+  font-size: 1.38rem;
+  margin-bottom: 12px;
+}
+
+.mangal-lead-sentence {
+  font-size: 1.2rem;
+  line-height: 1.68;
+  color: #FFFFFF;
+  max-width: 60ch;
+  margin-bottom: 10px;
+}
+
+.mangal-body-sentence {
+  color: var(--ivory);
+  max-width: 60ch;
+}
+
+/* Note Box */
+.mangal-note-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-left: 4px solid var(--saffron);
+  background-color: rgba(217, 162, 48, 0.14);
+  padding: 14px 16px;
+  border-radius: 4px 12px 12px 4px;
+  color: var(--ivory);
+}
+
+.mangal-note-banner p {
+  max-width: 60ch;
+  font-size: 0.96rem;
+}
+
+.mangal-note-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.mangal-note-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Two Side-by-Side Cards */
+.mangal-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 640px) {
+  .mangal-pair-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.mangal-icon-rows {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.mangal-icon-rows li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(217, 162, 48, 0.28);
+  color: var(--ivory);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.mangal-row-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--gold);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.mangal-row-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* CTA Bar */
+.mangal-cta-bar {
+  border: 1px solid var(--saffron);
+  background-color: rgba(227, 111, 20, 0.12);
+  border-radius: 4px 22px 4px 22px;
+  padding: 20px 22px;
+  display: grid;
+  gap: 14px;
+}
+
+.mangal-cta-bar p {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1.18rem;
+  color: #FFFFFF;
+}
+
+.mangal-cta-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mangal-cta-buttons .btn {
+  width: 100%;
+}
+
+.mangal-gold-outline-btn {
+  background-color: transparent;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+}
+
+.mangal-gold-outline-btn:hover {
+  background-color: var(--gold);
+  color: #2B1511;
+}
+
+@media (min-width: 861px) {
+  .mangal-cta-buttons {
+    flex-direction: row;
+  }
+
+  .mangal-cta-buttons .btn {
+    width: auto;
+  }
+}
+
+/* Right Column – Staggered Mosaic (First on Mobile, Sticky on Desktop) */
+.mangal-mosaic-column {
+  order: -1;
+}
+
+@media (min-width: 861px) {
+  .mangal-mosaic-column {
+    order: 0;
+    position: sticky;
+    top: 110px;
+  }
+}
+
+.mangal-mosaic-wrap {
+  position: relative;
+  padding: 12px;
+  background: radial-gradient(
+    circle at center,
+    rgba(227, 111, 20, 0.24) 0%,
+    rgba(217, 162, 48, 0.10) 48%,
+    transparent 74%
+  );
+}
+
+.mangal-offset-frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--gold);
+  border-radius: 22px;
+  transform: translate(10px, 10px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mangal-stagger-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.mangal-tile {
+  overflow: hidden;
+  background-color: #350909;
+  border: 1px solid var(--gold);
+}
+
+.mangal-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.mangal-tile:hover img {
+  transform: scale(1.04);
+}
+
+/* Staggered Shapes on Desktop, Compact 2x2 on Mobile */
+.tile-tall-arch {
+  border-radius: 999px 999px 16px 16px;
+  border: 3px solid var(--gold);
+  aspect-ratio: 4 / 3;
+}
+
+.tile-small-top,
+.tile-small-bottom {
+  border-radius: 24px 4px 24px 4px;
+  aspect-ratio: 4 / 3;
+}
+
+.tile-wide-bottom {
+  border-radius: 4px 24px 4px 24px;
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 861px) {
+  .tile-tall-arch {
+    grid-row: span 2;
+    aspect-ratio: 3 / 4.4;
+  }
+
+  .tile-small-top,
+  .tile-small-bottom {
+    aspect-ratio: 4 / 3;
+  }
+
+  .tile-wide-bottom {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.mangal-floating-badge {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  margin-top: -18px;
+  margin-left: 12px;
+  background-color: var(--maroon);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 0.94rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mangal-tile img {
+    transition: none;
+  }
+
+  .mangal-tile:hover img {
+    transform: none;
+  }
+}
