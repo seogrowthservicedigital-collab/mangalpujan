@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import MarkdownContent from '@/components/MarkdownContent';
+import AdminBookingsPanel from '@/components/AdminBookingsPanel';
 
 const CATEGORIES = [
   'Mangal Bhat Puja',
@@ -50,6 +51,11 @@ export default function AdminBlogDashboard({ initialAuthenticated }) {
   const [blogs, setBlogs] = useState([]);
   const [loadingBlogs, setLoadingBlogs] = useState(false);
   const [listFilter, setListFilter] = useState('all');
+  const [storageBackend, setStorageBackend] = useState('supabase');
+  const [activeTab, setActiveTab] = useState('blogs');
+
+  const [bookings, setBookings] = useState([]);
+  const [loadingBookings, setLoadingBookings] = useState(false);
 
   // AI Generator inputs
   const [topic, setTopic] = useState('');
@@ -82,6 +88,7 @@ export default function AdminBlogDashboard({ initialAuthenticated }) {
       const data = await res.json();
       if (res.ok) {
         setBlogs(Array.isArray(data.blogs) ? data.blogs : []);
+        if (data.storage) setStorageBackend(data.storage);
       }
     } catch {
       setFeedback({ type: 'error', text: 'ब्लॉग सूची लोड नहीं हो सकी।' });
@@ -90,11 +97,31 @@ export default function AdminBlogDashboard({ initialAuthenticated }) {
     }
   }, []);
 
+  const loadBookings = useCallback(async () => {
+    setLoadingBookings(true);
+    try {
+      const res = await fetch('/api/admin/bookings', { cache: 'no-store' });
+      if (res.status === 401) {
+        setAuthenticated(false);
+        return;
+      }
+      const data = await res.json();
+      if (res.ok) {
+        setBookings(Array.isArray(data.bookings) ? data.bookings : []);
+      }
+    } catch {
+      setFeedback({ type: 'error', text: 'बुकिंग सूची लोड नहीं हो सकी।' });
+    } finally {
+      setLoadingBookings(false);
+    }
+  }, []);
+
   useEffect(() => {
     if (authenticated) {
       loadBlogs();
+      loadBookings();
     }
-  }, [authenticated, loadBlogs]);
+  }, [authenticated, loadBlogs, loadBookings]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -349,6 +376,33 @@ export default function AdminBlogDashboard({ initialAuthenticated }) {
     }
   };
 
+  const handleBookingStatusChange = async (id, status) => {
+    try {
+      const res = await fetch(`/api/admin/bookings/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      });
+      if (res.ok) {
+        await loadBookings();
+      }
+    } catch {
+      setFeedback({ type: 'error', text: 'बुकिंग स्टेटस अपडेट नहीं हो सका।' });
+    }
+  };
+
+  const handleDeleteBooking = async (bk) => {
+    if (!window.confirm(`क्या आप वाकई "${bk.name}" का बुकिंग अनुरोध हटाना चाहते हैं?`)) return;
+    try {
+      const res = await fetch(`/api/admin/bookings/${bk.id}`, { method: 'DELETE' });
+      if (res.ok) {
+        await loadBookings();
+      }
+    } catch {
+      setFeedback({ type: 'error', text: 'बुकिंग डिलीट नहीं हो सकी।' });
+    }
+  };
+
   if (!authenticated) {
     return (
       <div className="admin-login-wrap">
@@ -389,6 +443,7 @@ export default function AdminBlogDashboard({ initialAuthenticated }) {
 
   const publishedCount = blogs.filter((b) => b.status === 'published').length;
   const draftCount = blogs.filter((b) => b.status === 'draft').length;
+  const pendingBookingsCount = bookings.filter((b) => b.status === 'pending').length;
   const filteredBlogs = blogs.filter((b) =>
     listFilter === 'all' ? true : b.status === listFilter
   );
@@ -398,14 +453,15 @@ export default function AdminBlogDashboard({ initialAuthenticated }) {
       {/* Top Bar + Stats */}
       <div className="admin-topbar">
         <div className="admin-stats-row">
-          <div className="admin-stat-pill">
-            <span>कुल ब्लॉग:</span> <strong>{blogs.length}</strong>
+          <div className="admin-stat-pill is-db">
+            <span>DB:</span>{' '}
+            <strong>{storageBackend === 'supabase' ? 'Supabase Connected' : 'Local Fallback'}</strong>
           </div>
           <div className="admin-stat-pill">
-            <span>Published:</span> <strong>{publishedCount}</strong>
+            <span>ब्लॉग:</span> <strong>{blogs.length}</strong> ({publishedCount} Live / {draftCount} Draft)
           </div>
           <div className="admin-stat-pill">
-            <span>Drafts:</span> <strong>{draftCount}</strong>
+            <span>बुकिंग:</span> <strong>{bookings.length}</strong> ({pendingBookingsCount} Pending)
           </div>
         </div>
         <div className="admin-top-actions">
@@ -418,6 +474,27 @@ export default function AdminBlogDashboard({ initialAuthenticated }) {
         </div>
       </div>
 
+      <div className="admin-section-tabs" role="tablist" aria-label="Admin Dashboard Sections">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'blogs'}
+          className={`admin-tab-btn ${activeTab === 'blogs' ? 'active' : ''}`}
+          onClick={() => setActiveTab('blogs')}
+        >
+          ✨ AI Blog Studio ({blogs.length})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'bookings'}
+          className={`admin-tab-btn ${activeTab === 'bookings' ? 'active' : ''}`}
+          onClick={() => setActiveTab('bookings')}
+        >
+          📅 Booking Inquiries ({bookings.length})
+        </button>
+      </div>
+
       {feedback.text && (
         <div
           className={`admin-alert ${feedback.type === 'error' ? 'is-error' : 'is-success'}`}
@@ -427,6 +504,16 @@ export default function AdminBlogDashboard({ initialAuthenticated }) {
         </div>
       )}
 
+      {activeTab === 'bookings' ? (
+        <AdminBookingsPanel
+          bookings={bookings}
+          loading={loadingBookings}
+          onStatusChange={handleBookingStatusChange}
+          onDelete={handleDeleteBooking}
+          onRefresh={loadBookings}
+        />
+      ) : (
+        <>
       {/* Main 2-Column Studio */}
       <div className="admin-studio-grid">
         {/* LEFT: Groq AI Generator + Unsplash Image Picker */}
@@ -855,6 +942,8 @@ export default function AdminBlogDashboard({ initialAuthenticated }) {
           </div>
         )}
       </section>
+        </>
+      )}
     </div>
   );
 }

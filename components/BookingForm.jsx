@@ -75,6 +75,20 @@ export default function BookingForm() {
     const url = `https://api.whatsapp.com/send?phone=${SITE_INFO.whatsappNumber}&text=${encodeURIComponent(
       messageText
     )}`;
+    fetch('/api/bookings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        name: formData.name.trim(),
+        mobile: digits,
+        pujaType: formData.pujaType,
+        date: formData.date,
+        city: formData.city.trim(),
+        message: formData.message.trim(),
+        source: 'booking-page',
+      }),
+    }).catch(() => {});
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 

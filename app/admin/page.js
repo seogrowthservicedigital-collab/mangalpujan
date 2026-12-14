@@ -5,7 +5,7 @@ import { isAdminAuthenticated } from '@/lib/adminAuth';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Admin Dashboard – AI Blog Studio',
+  title: 'Admin Dashboard – Supabase & AI Blog Studio',
   robots: {
     index: false,
     follow: false,
@@ -19,7 +19,7 @@ export default function AdminPage() {
     <>
       <PageHeader
         title="Admin Dashboard"
-        subtitle="Groq AI व Unsplash के साथ वैदिक ब्लॉग तैयार और प्रकाशित करें"
+        subtitle="Supabase डेटाबेस, Groq AI ब्लॉग स्टूडियो एवं पूजन बुकिंग प्रबंधन"
       />
 
       <section className="section section-ivory">

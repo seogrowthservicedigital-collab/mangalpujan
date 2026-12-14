@@ -27,6 +27,17 @@ export default function QuickBooking() {
     }
 
     setError('');
+    fetch('/api/bookings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        name: name.trim(),
+        mobile: digits,
+        pujaType,
+        source: 'quick-booking',
+      }),
+    }).catch(() => {});
     const msg = [
       'ॐ नमस्ते पंडित लोकेश शुक्ल जी,',
       'मुझे पूजन बुकिंग करवानी है:',

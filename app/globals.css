@@ -2739,3 +2739,79 @@ button {
   background-color: #B31B1B;
   color: #FFFFFF;
 }
+
+.admin-stat-pill.is-db {
+  background-color: #EDF7EE;
+  border-color: #2E7D32;
+  color: #1B5E20;
+}
+
+.admin-section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-section-tabs .admin-tab-btn {
+  padding: 9px 18px;
+  font-size: 0.94rem;
+}
+
+.admin-booking-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 12px;
+  background-color: var(--ivory);
+}
+
+@media (min-width: 780px) {
+  .admin-booking-row {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.admin-status-select {
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold);
+  background-color: var(--paper);
+  color: var(--maroon);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.booking-pill {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.booking-pill.pending {
+  background-color: #FFF8E1;
+  color: #8D6E00;
+  border: 1px solid #FFD54F;
+}
+
+.booking-pill.confirmed {
+  background-color: #E3F2FD;
+  color: #0D47A1;
+  border: 1px solid #64B5F6;
+}
+
+.booking-pill.completed {
+  background-color: #E8F5E9;
+  color: #1B5E20;
+  border: 1px solid #81C784;
+}
+
+.booking-pill.cancelled {
+  background-color: #FDECEA;
+  color: #8E0000;
+  border: 1px solid #EF9A9A;
+}

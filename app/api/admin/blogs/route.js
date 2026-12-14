@@ -2,6 +2,7 @@ import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { isAdminAuthenticated } from '@/lib/adminAuth';
 import { createBlog, getAllBlogs } from '@/lib/blogStore';
+import { isSupabaseConfigured } from '@/lib/supabase';
 
 export async function GET() {
   if (!isAdminAuthenticated()) {
@@ -10,7 +11,10 @@ export async function GET() {
 
   try {
     const blogs = await getAllBlogs();
-    return NextResponse.json({ blogs });
+    return NextResponse.json({
+      blogs,
+      storage: isSupabaseConfigured() ? 'supabase' : 'fallback',
+    });
   } catch (err) {
     return NextResponse.json(
       { error: err.message || 'Failed to load blogs' },
