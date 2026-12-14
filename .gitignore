@@ -27,6 +27,9 @@ yarn-error.log*
 .env*.local
 .env
 
+# local blog fallback store
+/data/
+
 # vercel
 .vercel
 
